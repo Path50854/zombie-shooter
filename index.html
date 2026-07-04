@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zombie Shooter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+<style>
+/* Overlay for Game Over */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+.overlay-content {
+  background: #222;
+  padding: 2rem 3rem;
+  border-radius: 8px;
+  text-align: center;
+  color: #e0e0ff;
+}
+.overlay-content button {
+  margin-top: 1rem;
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.overlay-content button:hover {
+  background: #45a049;
+}
+</style>
+</head>
+<body>
+  <div class="ui-panel">
+    <div id="score" class="ui-item">Score: 0</div>
+    <div id="health" class="ui-item">Health: 100</div>
+  </div>
+    <div id="level" class="ui-item">Level: 0</div>
+    <div class="exp-bar" id="expBar"><div class="exp-fill" id="expFill"></div></div>
+  <div id="gameOverOverlay" class="overlay" style="display:none;">
+  <div class="overlay-content">
+    <h2>Game Over</h2>
+    <button id="restartBtn">Restart</button>
+  </div>
+</div>
+<canvas id="gameCanvas"></canvas>
+  <script src="game.js"></script>
+</body>
+</html>

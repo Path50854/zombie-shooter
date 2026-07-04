@@ -1,0 +1,87 @@
+/* styles.css - Premium dark theme with glassmorphism UI */
+
+/* Global resets and font */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Outfit', sans-serif;
+  background: linear-gradient(135deg, #0d0d1a, #1a1a2e);
+  color: #e0e0ff;
+  overflow: hidden;
+}
+
+/* Canvas fills the screen */
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+/* UI panel with glassmorphism */
+.ui-panel {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2rem;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  color: #e0e0ff;
+  font-size: 1rem;
+  z-index: 10;
+}
+
+.ui-item {
+  font-weight: 600;
+}
+
+/* Experience Bar */
+.exp-bar {
+  width: 160px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-left: 1rem;
+}
+
+.exp-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00ff99, #0099ff);
+  transition: width 0.2s ease;
+}
+
+/* Button hover micro‑animation (if any future buttons) */
+button {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #e0e0ff;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Simple fade‑out animation for zombie death */
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.zombie-death {
+  animation: fadeOut 0.6s forwards;
+}
